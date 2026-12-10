@@ -1,0 +1,76 @@
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import '../model/auth_user.dart';
+
+class BnccCatalogService {
+  static const _configured = String.fromEnvironment('PLANALIVE_API_URL');
+  static String get _base =>
+      _configured.isNotEmpty
+          ? _configured
+          : (!kIsWeb && defaultTargetPlatform == TargetPlatform.android
+              ? 'http://10.0.2.2:8080'
+              : 'http://localhost:8080');
+  Future<List<Map<String, dynamic>>> search(AuthUser user, String query) async {
+    final uri = Uri.parse(
+      '$_base/api/bncc',
+    ).replace(queryParameters: {'q': query});
+    final response = await http
+        .get(uri, headers: {'Authorization': user.authorization})
+        .timeout(const Duration(seconds: 12));
+    if (response.statusCode < 200 || response.statusCode >= 300)
+      throw Exception(
+        'Falha ao consultar catálogo BNCC (${response.statusCode}).',
+      );
+    return (jsonDecode(utf8.decode(response.bodyBytes)) as List)
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
+  }
+
+  Future<void> create(
+    AuthUser user, {
+    required String code,
+    required String description,
+    String? category,
+    String? stage,
+  }) async {
+    final response = await http
+        .post(
+          Uri.parse('$_base/api/bncc'),
+          headers: {
+            'Authorization': user.authorization,
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode({
+            'codigo': code,
+            'descricao': description,
+            'categoria': category,
+            'etapa': stage,
+          }),
+        )
+        .timeout(const Duration(seconds: 12));
+    if (response.statusCode < 200 || response.statusCode >= 300)
+      throw Exception('Falha ao salvar item BNCC (${response.statusCode}).');
+  }
+
+  Future<int> importOfficial(AuthUser user, String data) async {
+    final json = jsonDecode(data);
+    if (json is! List || json.isEmpty) {
+      throw const FormatException('Informe uma lista JSON de habilidades.');
+    }
+    final response = await http
+        .post(
+          Uri.parse('$_base/api/bncc/importar'),
+          headers: {
+            'Authorization': user.authorization,
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode(json),
+        )
+        .timeout(const Duration(seconds: 60));
+    if (response.statusCode != 200) {
+      throw Exception('Falha ao importar a BNCC (${response.statusCode}).');
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes)) as int;
+  }
+}

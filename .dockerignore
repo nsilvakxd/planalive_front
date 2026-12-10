@@ -1,0 +1,9 @@
+.git
+.github
+.vscode
+.dart_tool
+.flutter-plugins*
+build
+.env*
+**/.env*
+android/local.properties
