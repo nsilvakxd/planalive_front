@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../model/auth_user.dart';
 import '../widgets/planning_range_picker.dart';
@@ -212,7 +213,7 @@ class _ActivityReportPageState extends State<ActivityReportPage> {
                     child: Text(
                       'Relatório de Docentes',
                       style: TextStyle(
-                        fontSize: 29,
+                        fontSize: AppFont.display,
                         fontWeight: FontWeight.w700,
                         color: Color(0xff111827),
                       ),
@@ -260,12 +261,12 @@ class _ActivityReportPageState extends State<ActivityReportPage> {
                         ],
                       ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpace.lg),
                 Material(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpace.lg),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -353,7 +354,7 @@ class _ActivityReportPageState extends State<ActivityReportPage> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: AppSpace.lg),
                   child: Text(
                     rows.isEmpty
                         ? 'Ainda não há atividades registradas.'
@@ -370,9 +371,9 @@ class _ActivityReportPageState extends State<ActivityReportPage> {
         return Card(
           color: Colors.white,
           elevation: 0,
-          margin: const EdgeInsets.only(bottom: 8),
+          margin: const EdgeInsets.only(bottom: AppSpace.sm),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpace.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import '../theme/app_theme.dart';
 
 class AccountEmailFields extends StatefulWidget {
   const AccountEmailFields({
@@ -34,7 +35,7 @@ class _AccountEmailFieldsState extends State<AccountEmailFields> {
       ),
       if (widget.initial.isEmpty ||
           widget.initial.toLowerCase() != email.toLowerCase()) ...[
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpace.md),
         TextFormField(
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,
@@ -49,7 +50,7 @@ class _AccountEmailFieldsState extends State<AccountEmailFields> {
                       : 'Os e-mails não coincidem.',
         ),
       ],
-      const SizedBox(height: 12),
+      const SizedBox(height: AppSpace.md),
     ],
   );
 }

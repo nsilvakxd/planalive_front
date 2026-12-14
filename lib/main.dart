@@ -9,6 +9,7 @@ import 'model/auth_user.dart';
 import 'pages/home_page.dart';
 import 'pages/login_page.dart';
 import 'pages/recovery_page.dart';
+import 'theme/app_theme.dart';
 import 'package:flutter/services.dart' show SystemNavigator;
 
 void main() {
@@ -74,11 +75,7 @@ class _MainAppState extends State<MainApp> {
       key: ObjectKey(_user),
       title: 'PlanAlive',
       initialRoute: '/',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6558D3)),
-        scaffoldBackgroundColor: const Color(0xFFF7F7FB),
-        useMaterial3: true,
-      ),
+      theme: buildAppTheme(),
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
@@ -101,7 +98,7 @@ class _MainAppState extends State<MainApp> {
                       child: SafeArea(
                         bottom: false,
                         child: Padding(
-                          padding: EdgeInsets.all(12),
+                          padding: EdgeInsets.all(AppSpace.md),
                           child: Text(
                             'Sessão encerrada. Entre novamente ou consulte a administração.',
                           ),

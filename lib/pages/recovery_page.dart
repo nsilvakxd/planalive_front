@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
 
 enum _Stage { request, sent, reset }
@@ -190,7 +191,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
           text.isEmpty
               ? 'Use pelo menos 8 caracteres.'
               : 'Força estimada: ${['muito fraca', 'fraca', 'moderada', 'forte'][score]}',
-          style: const TextStyle(fontSize: 12),
+          style: const TextStyle(fontSize: AppFont.caption),
         ),
       ],
     );
@@ -270,7 +271,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            fontSize: 12,
+                            fontSize: AppFont.caption,
                             letterSpacing: 2,
                             color: Color(0xFF4F46E5),
                           ),
@@ -280,7 +281,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
                           title,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 22,
+                            fontSize: AppFont.headline,
                             fontWeight: FontWeight.w700,
                             color: Color(0xFF20243B),
                           ),
@@ -297,7 +298,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
                         if ((sent || _valid) &&
                             !_done &&
                             _remaining != null) ...[
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpace.md),
                           Text(
                             _remaining == 0
                                 ? 'Prazo encerrado. Reenvie o e-mail para receber outro link.'
@@ -348,7 +349,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpace.md),
                           _strength(),
                           const SizedBox(height: 18),
                           TextFormField(
@@ -371,13 +372,13 @@ class _RecoveryPageState extends State<RecoveryPage> {
                         ],
                         if (_error != null)
                           Padding(
-                            padding: const EdgeInsets.only(top: 12),
+                            padding: const EdgeInsets.only(top: AppSpace.md),
                             child: Text(
                               _error!,
                               style: const TextStyle(color: Color(0xFFB42318)),
                             ),
                           ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppSpace.lg),
                         if (_busy)
                           const Center(child: CircularProgressIndicator())
                         else

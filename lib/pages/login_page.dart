@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../widgets/planalive_logo.dart';
 
 import '../model/auth_user.dart';
@@ -54,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
         setState(
           () =>
               _error =
-                  'Não foi possível conectar ao servidor. Verifique se o backend está iniciado.',
+                  'Não foi possível conectar ao servidor. Verifique se o PlanAlive está em execução.',
         );
       }
     } finally {
@@ -68,7 +69,7 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: const Color(0xFFF6F7FB),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSpace.xl),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 430),
             child: Card(
@@ -89,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const PlanAliveLogo(),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpace.md),
                       const Text(
                         'Entre com sua conta cadastrada pela administração.',
                         textAlign: TextAlign.center,
@@ -203,7 +204,7 @@ class _LoginPageState extends State<LoginPage> {
                         'Acesso individual. Docentes e responsáveis precisam ser cadastrados pelo administrador.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: AppFont.micro,
                           color: Color(0xFF777C8C),
                           height: 1.4,
                         ),

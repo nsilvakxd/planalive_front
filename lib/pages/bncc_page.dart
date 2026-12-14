@@ -1,5 +1,7 @@
 import '../widgets/bncc_reference.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
+import '../widgets/state_message.dart';
 import '../model/auth_user.dart';
 import '../model/bncc_tags.dart';
 import '../services/bncc_catalog_service.dart';
@@ -67,7 +69,7 @@ class _BnccPageState extends State<BnccPage> {
                   ),
                   scrollable: true,
                   content: SizedBox(
-                    width: 470,
+                    width: AppDialog.compact,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -85,7 +87,7 @@ class _BnccPageState extends State<BnccPage> {
                                 verified = false;
                               }),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AppSpace.md),
                         BnccReference(
                           user: widget.user,
                           code: code,
@@ -98,7 +100,7 @@ class _BnccPageState extends State<BnccPage> {
                                     verified = false;
                                   }),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppSpace.lg),
                         TextFormField(
                           key: ValueKey(contextVersion),
                           initialValue: contextText,
@@ -126,7 +128,7 @@ class _BnccPageState extends State<BnccPage> {
                         if (item?['verificado'] == true ||
                             item?['codigo'] != null && code != item?['codigo'])
                           const Text(
-                            'Ao alterar, os rascunhos perdem o vínculo e ficam sobre revisão. Publicações anteriores são preservadas.',
+                            'Ao alterar, os rascunhos perdem o vínculo e ficam sob revisão. Publicações anteriores são preservadas.',
                           ),
                         if (error != null)
                           Text(
@@ -215,7 +217,7 @@ class _BnccPageState extends State<BnccPage> {
             onPressed: room == null ? null : () => edit(),
             icon: const Icon(Icons.add),
           ),
-        const SizedBox(width: 16),
+        const SizedBox(width: AppSpace.lg),
       ],
     ),
     body: Center(
@@ -229,7 +231,10 @@ class _BnccPageState extends State<BnccPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Habilidades da turma',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: AppFont.headline,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -274,7 +279,7 @@ class _BnccPageState extends State<BnccPage> {
                   ),
                 ),
               if (room != null) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpace.md),
                 TextField(
                   decoration: const InputDecoration(
                     filled: true,
@@ -293,7 +298,7 @@ class _BnccPageState extends State<BnccPage> {
                     future: results,
                     builder: (ctx, s) {
                       if (s.connectionState != ConnectionState.done) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const LoadingState('Buscando habilidades…');
                       }
                       if (s.hasError) {
                         return Center(child: Text(s.error.toString()));
@@ -338,14 +343,14 @@ class _BnccPageState extends State<BnccPage> {
                               final ok = i['verificado'] == true;
                               return ListTile(
                                 contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
+                                  horizontal: AppSpace.md,
+                                  vertical: AppSpace.sm,
                                 ),
                                 titleTextStyle: Theme.of(
                                   context,
                                 ).textTheme.titleMedium?.copyWith(
                                   color: Color(0xff202124),
-                                  fontSize: 16,
+                                  fontSize: AppFont.subtitle,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 onTap: () => edit(i),

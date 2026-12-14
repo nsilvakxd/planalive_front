@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
+import 'state_message.dart';
 
 import '../model/auth_user.dart';
 import '../services/lesson_plan_service.dart';
@@ -145,7 +147,7 @@ class _ImageBlockEditorState extends State<ImageBlockEditor> {
             block: block,
             loadImage: (id) => widget.service.loadImage(widget.user, id),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpace.sm),
           Text('Largura da imagem • $width%'),
           Slider(
             min: 25,
@@ -201,7 +203,7 @@ class _ImageLibraryState extends State<_ImageLibrary> {
   Widget build(BuildContext context) => AlertDialog(
     title: const Text('Biblioteca de imagens'),
     content: SizedBox(
-      width: 440,
+      width: AppDialog.compact,
       height: 360,
       child: Column(
         children: [
@@ -217,13 +219,13 @@ class _ImageLibraryState extends State<_ImageLibrary> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpace.sm),
           Expanded(
             child: FutureBuilder<List<Map<String, dynamic>>>(
               future: _items,
               builder: (context, snapshot) {
                 if (snapshot.connectionState != ConnectionState.done) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const LoadingState('Carregando imagens…');
                 }
                 if (snapshot.hasError) {
                   return Center(

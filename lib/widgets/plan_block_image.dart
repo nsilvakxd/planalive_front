@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 int planImageWidth(Map<dynamic, dynamic> block) =>
     ((block['imageWidth'] as num?)?.toInt() ?? 100).clamp(25, 100);
 
@@ -56,7 +58,7 @@ class PlanBlockImage extends StatelessWidget {
                     if (!snapshot.hasData) {
                       return const Center(
                         child: Padding(
-                          padding: EdgeInsets.all(12),
+                          padding: EdgeInsets.all(AppSpace.md),
                           child: CircularProgressIndicator(),
                         ),
                       );

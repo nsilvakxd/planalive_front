@@ -3,10 +3,10 @@
     "short_name": "PlanAlive",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
+    "background_color": "#F7F7FB",
+    "theme_color": "#3F49E6",
     "description": "PlanAlive - Planejamento pedagógico",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

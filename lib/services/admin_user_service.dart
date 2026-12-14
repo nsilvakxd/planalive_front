@@ -9,6 +9,7 @@ String accountStatusLabel(String? status) => switch (status) {
   'ATIVO' => 'Ativo',
   'SUSPENSO' => 'Suspenso',
   'INATIVO' => 'Inativo',
+  'EXCLUIDO' => 'Excluída',
   _ => 'Indefinido',
 };
 

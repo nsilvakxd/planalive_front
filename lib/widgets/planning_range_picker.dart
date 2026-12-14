@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 
 class PlanningRangePicker extends StatefulWidget {
@@ -126,7 +127,7 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
     return Dialog(
       backgroundColor: _panel,
       surfaceTintColor: Colors.transparent,
-      insetPadding: const EdgeInsets.all(16),
+      insetPadding: const EdgeInsets.all(AppSpace.lg),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: SizedBox(
         width: 378,
@@ -142,9 +143,9 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
                   child: Column(
                     children: [
                       const Text('Período de atividade'),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpace.lg),
                       _input('Início', start, true),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpace.lg),
                       _input('Fim', end, false),
                     ],
                   ),
@@ -220,7 +221,7 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpace.md),
                 Row(
                   children: [
                     for (final label in _weekdays)
@@ -230,7 +231,7 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
                             label,
                             style: const TextStyle(
                               color: _ink,
-                              fontSize: 12,
+                              fontSize: AppFont.caption,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -251,18 +252,18 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
                         ),
                     ],
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpace.md),
                 const Divider(height: 1),
                 const SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(child: _dateSummary('Início', start)),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpace.sm),
                     Expanded(child: _dateSummary('Fim', end)),
                   ],
                 ),
               ],
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpace.sm),
               Wrap(
                 alignment: WrapAlignment.end,
                 spacing: 8,
@@ -317,7 +318,7 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(6),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: AppSpace.sm),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -325,7 +326,7 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
             label,
             style: const TextStyle(
               color: _ink,
-              fontSize: 14,
+              fontSize: AppFont.body,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -346,12 +347,15 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: _muted, fontSize: 11)),
+          Text(
+            label,
+            style: const TextStyle(color: _muted, fontSize: AppFont.micro),
+          ),
           Text(
             date == null ? 'Selecionar' : _shortDate.format(date),
             style: const TextStyle(
               color: _ink,
-              fontSize: 13,
+              fontSize: AppFont.label,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -368,7 +372,10 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
         child: Center(
           child: Text(
             '${date.day}',
-            style: const TextStyle(color: Color(0xFF798497), fontSize: 13),
+            style: const TextStyle(
+              color: Color(0xFF798497),
+              fontSize: AppFont.label,
+            ),
           ),
         ),
       );
@@ -419,7 +426,10 @@ class _PlanningRangePickerState extends State<PlanningRangePicker> {
             child: Text(
               '$number',
               semanticsLabel: _shortDate.format(date),
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: AppFont.label,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),

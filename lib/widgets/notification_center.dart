@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 
 import '../services/notification_service.dart';
@@ -196,7 +197,7 @@ class _NotificationPanelState extends State<NotificationPanel> {
                     child: Text(
                       'Avisos',
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: AppFont.subtitle,
                         fontWeight: FontWeight.w800,
                         color: _ink,
                       ),
@@ -232,13 +233,16 @@ class _NotificationPanelState extends State<NotificationPanel> {
                       size: 18,
                       color: Color(0xFFB45309),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpace.sm),
                     Expanded(
                       child: Text(
                         inbox == null
                             ? _error!
                             : '$_error A lista abaixo pode estar desatualizada.',
-                        style: const TextStyle(fontSize: 12, color: _ink),
+                        style: const TextStyle(
+                          fontSize: AppFont.caption,
+                          color: _ink,
+                        ),
                       ),
                     ),
                     TextButton(
@@ -251,7 +255,7 @@ class _NotificationPanelState extends State<NotificationPanel> {
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                padding: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.only(bottom: AppSpace.md),
                 children: [
                   if (inbox != null && items.isEmpty)
                     const Padding(
@@ -271,11 +275,14 @@ class _NotificationPanelState extends State<NotificationPanel> {
                               color: _ink,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          SizedBox(height: AppSpace.xs),
                           Text(
                             'Publicações, comunicados e mudanças de acesso aparecem aqui.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: _muted),
+                            style: TextStyle(
+                              fontSize: AppFont.caption,
+                              color: _muted,
+                            ),
                           ),
                         ],
                       ),
@@ -305,7 +312,7 @@ class _NotificationPanelState extends State<NotificationPanel> {
               backgroundColor: color.withValues(alpha: 0.1),
               child: Icon(icon, size: 18, color: color),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,7 +320,7 @@ class _NotificationPanelState extends State<NotificationPanel> {
                   Text(
                     item.title,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppFont.label,
                       color: _ink,
                       fontWeight: item.read ? FontWeight.w600 : FontWeight.w800,
                     ),
@@ -325,18 +332,18 @@ class _NotificationPanelState extends State<NotificationPanel> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFont.caption,
                         height: 1.4,
                         color: _muted,
                       ),
                     ),
                   ],
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xs),
                   Text(
                     relativeTime(item.createdAt),
                     style: const TextStyle(
-                      fontSize: 11,
-                      color: Color(0xFF9CA3AF),
+                      fontSize: AppFont.micro,
+                      color: AppColors.subtle,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -349,7 +356,7 @@ class _NotificationPanelState extends State<NotificationPanel> {
                 child: Container(
                   width: 9,
                   height: 9,
-                  margin: const EdgeInsets.only(top: 6, left: 8),
+                  margin: const EdgeInsets.only(top: 6, left: AppSpace.sm),
                   decoration: const BoxDecoration(
                     color: _indigo,
                     shape: BoxShape.circle,
@@ -432,7 +439,7 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                           : const Color(0xFFC2410C),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpace.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,7 +451,7 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                           ? '1 entrega não concluída'
                           : '${queue.failures} entregas não concluídas',
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: AppFont.body,
                         fontWeight: FontWeight.w800,
                         color: _ink,
                       ),
@@ -454,7 +461,10 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                       'Aguardando distribuição: ${queue.pending} · '
                       'E-mails na fila: ${queue.pendingEmails} · '
                       'E-mails enviados: ${queue.sentEmails}',
-                      style: const TextStyle(fontSize: 12, color: _muted),
+                      style: const TextStyle(
+                        fontSize: AppFont.caption,
+                        color: _muted,
+                      ),
                     ),
                   ],
                 ),
@@ -466,7 +476,10 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
               padding: const EdgeInsets.only(top: 10),
               child: Text(
                 _error!,
-                style: const TextStyle(fontSize: 12, color: Color(0xFFC2410C)),
+                style: const TextStyle(
+                  fontSize: AppFont.caption,
+                  color: Color(0xFFC2410C),
+                ),
               ),
             ),
           for (final failure in queue.recentFailures) ...[
@@ -481,7 +494,7 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                       Text(
                         failure.title,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: AppFont.label,
                           fontWeight: FontWeight.w700,
                           color: _ink,
                         ),
@@ -491,9 +504,14 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                           failure.email
                               ? 'E-mail para ${failure.recipient ?? 'destinatário removido'}'
                               : 'Distribuição na aplicação',
-                          '${failure.attempts} tentativas',
+                          failure.attempts == 1
+                              ? '1 tentativa'
+                              : '${failure.attempts} tentativas',
                         ].join(' · '),
-                        style: const TextStyle(fontSize: 12, color: _muted),
+                        style: const TextStyle(
+                          fontSize: AppFont.caption,
+                          color: _muted,
+                        ),
                       ),
                       if (failure.error != null)
                         Text(
@@ -501,7 +519,7 @@ class _DeliveryQueueCardState extends State<DeliveryQueueCard> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFont.caption,
                             color: Color(0xFFC2410C),
                           ),
                         ),
