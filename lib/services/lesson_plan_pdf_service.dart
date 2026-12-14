@@ -90,14 +90,27 @@ class LessonPlanPdfService {
     return pw.Container(
       width: double.infinity,
       margin: const pw.EdgeInsets.only(bottom: 8),
-      child: pw.Text(
-        exportTitle(plan),
-        textAlign: pw.TextAlign.center,
-        style: pw.TextStyle(
-          fontSize: 11,
-          fontWeight: pw.FontWeight.bold,
-          letterSpacing: .4,
-        ),
+      child: pw.Column(
+        children: [
+          pw.Text(
+            exportTitle(plan),
+            textAlign: pw.TextAlign.center,
+            style: pw.TextStyle(
+              fontSize: 11,
+              fontWeight: pw.FontWeight.bold,
+              letterSpacing: .4,
+            ),
+          ),
+          if (exportPeriod(plan).isNotEmpty)
+            pw.Padding(
+              padding: const pw.EdgeInsets.only(top: 3),
+              child: pw.Text(
+                exportPeriod(plan),
+                textAlign: pw.TextAlign.center,
+                style: const pw.TextStyle(fontSize: 9),
+              ),
+            ),
+        ],
       ),
     );
   }

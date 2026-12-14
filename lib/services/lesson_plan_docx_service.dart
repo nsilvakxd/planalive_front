@@ -151,14 +151,20 @@ class LessonPlanDocxService {
       '<Relationships xmlns="$rels"><Relationship Id="footer" Type="$_rel/footer" Target="footer1.xml"/><Relationship Id="styles" Type="$_rel/styles" Target="styles.xml"/>',
     );
     String field(String k) => (plan[k] ?? '').toString().trim();
+    final period = exportPeriod(plan);
     final body = StringBuffer(
       _p(
         _run(exportTitle(plan), {'bold': true}),
         align: 'center',
         heading: true,
-        after: 160,
+        after: period.isEmpty ? 160 : 40,
       ),
     );
+    if (period.isNotEmpty) {
+      body.write(
+        _p(_run(period, {'size': 'small'}), align: 'center', after: 160),
+      );
+    }
     var open = false;
     void close() {
       if (open) body.write('</w:tbl>');

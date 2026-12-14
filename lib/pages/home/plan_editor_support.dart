@@ -37,7 +37,9 @@ extension _PlanLayoutPart on _HomePageState {
     const fontSize = 11 * _docxPreviewScale;
     int lines(String text, double width) =>
         _estimatedLineCount(text, width, fontSizePx: fontSize);
-    final titleLines = lines('$title  $period', pageContentWidth);
+    final titleLines =
+        lines(title, pageContentWidth) +
+        (period.trim().isEmpty ? 0 : lines(period, pageContentWidth));
     final staffLines = lines(
       'Professor(a): $teacher\nAuxiliares: $auxiliaries',
       pageContentWidth - 14,

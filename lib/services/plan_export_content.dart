@@ -83,11 +83,16 @@ String exportColor(Map attrs) {
 
 String exportTitle(Map plan) {
   String value(String key) => (plan[key] ?? '').toString().trim();
-  final text = [
+  return [
     value('title'),
     value('theme'),
     'Planejamento semanal',
-  ].firstWhere((s) => s.isNotEmpty);
+  ].firstWhere((s) => s.isNotEmpty).toUpperCase();
+}
+
+/// Período do plano, impresso na linha abaixo do título.
+String exportPeriod(Map plan) {
+  String value(String key) => (plan[key] ?? '').toString().trim();
   final period = value('planningPeriod');
   final date = value('date');
   final parsed = DateTime.tryParse(date);
@@ -95,8 +100,5 @@ String exportTitle(Map plan) {
       parsed == null
           ? date
           : "${parsed.day.toString().padLeft(2, '0')}/${parsed.month.toString().padLeft(2, '0')}/${parsed.year}";
-  return [
-    text,
-    period.isEmpty ? fallback : period,
-  ].where((s) => s.isNotEmpty).join('  ').toUpperCase();
+  return period.isEmpty ? fallback : period;
 }
